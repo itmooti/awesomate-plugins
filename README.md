@@ -14,7 +14,8 @@ Your business numbers, sites and automations in Claude.
 1. Add the plugin from the Claude directory, then open its **Connectors** tab and connect Awesomate. Sign in to the hub and press **Connect**. In Claude Code you can also run:
 
    ```
-   /plugin install awesomate --marketplace itmooti/awesomate-plugins
+   /plugin marketplace add itmooti/awesomate-plugins
+   /plugin install awesomate@awesomate
    ```
 2. Ask, for example:
    - "Build me a dashboard of my leads and website visits by month this year."

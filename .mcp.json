@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "awesomate": {
+      "type": "http",
+      "url": "https://mcp.awesomate.ai/mcp"
+    }
+  }
+}

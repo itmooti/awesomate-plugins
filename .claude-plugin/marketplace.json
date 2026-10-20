@@ -1,0 +1,11 @@
+{
+  "name": "awesomate",
+  "owner": { "name": "Awesomate", "url": "https://awesomate.ai" },
+  "plugins": [
+    {
+      "name": "awesomate",
+      "source": "./",
+      "description": "Your business numbers, sites and automations in Claude."
+    }
+  ]
+}

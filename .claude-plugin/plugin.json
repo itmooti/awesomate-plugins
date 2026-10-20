@@ -1,0 +1,11 @@
+{
+  "name": "awesomate",
+  "displayName": "Awesomate",
+  "version": "0.1.0",
+  "description": "Your business numbers, sites and automations in Claude. Connects your Awesomate account so Claude can chart your numbers, check your websites and automations, answer from your Knowledge Base, and prepare drafts that you approve in the Awesomate hub.",
+  "author": { "name": "Awesomate", "url": "https://awesomate.ai" },
+  "homepage": "https://hub.awesomate.ai/docs/mcp/guides/claude-and-chatgpt/",
+  "repository": "https://github.com/itmooti/awesomate-plugins",
+  "license": "MIT",
+  "keywords": ["awesomate", "business", "kpis", "dashboards", "wordpress", "n8n", "automations", "knowledge base"]
+}

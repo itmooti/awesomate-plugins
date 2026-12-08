@@ -27,6 +27,35 @@ You need an Awesomate account (every plan can connect). Dashboards need a Claude
 
 The full guide: [Awesomate in Claude and ChatGPT](https://hub.awesomate.ai/docs/mcp/guides/claude-and-chatgpt/).
 
+## Use it in Grok Bot or Grok Build
+
+The same repository is a Grok plugin. Grok reads its own manifest and leaves the Claude files alone:
+
+- **Manifest** (`.cursor-plugin/plugin.json`): the plugin's name, description, logo (`assets/logo.png`), and where its connector and skills are.
+- **The Awesomate connector** (`mcp.json`): the same remote MCP server, `https://mcp.awesomate.ai/mcp`. You sign in to the Awesomate hub and choose the business; nothing is installed and no key is stored in this plugin.
+- **Chat skills** (`skills-chat/`): how the agent should use each area well, written for a chat connection.
+  - `numbers-drafts-dashboards`: charts and dashboards from your numbers, and drafts you approve.
+  - `awesomate-business-map`: the seven departments, roles, the customer's path, and placing every automation and agent.
+  - `awesomate-business-docs`: writing your 16 business documents with you.
+  - `awesomate-hosting`: your websites, domains, uptime, site check and draft posts and pages.
+  - `awesomate-seo`: SEO and AI visibility, measured with your own figures.
+  - `awesomate-n8n`: what your automations are doing, what failed and why, and the template library.
+  - `awesomate-knowledge`: verified answers with sources, adding web pages, FAQ drafts and assistant drafts.
+  - `awesomate-email`: email lists, the law, writing in your voice, and drafts you approve.
+  - `awesomate-support`: plans, credits, reaching a person at Awesomate, and your own support inbox.
+
+To use it:
+
+1. Add the Awesomate plugin from the Grok plugin marketplace.
+2. Connect Awesomate when asked: sign in to the hub and choose the business. You can keep the connection read only.
+3. Ask, for example:
+   - "Which automations failed this week, and why?"
+   - "Is my website up, and what does the site check say?"
+   - "Answer this customer question from our Knowledge, with sources."
+   - "Draft a blog post about our spring offer and add a task for me to check it."
+
+Nothing needs configuring in the plugin. What the connection may read and change is set by the hub, your plan and your access. You can disconnect at any time in the hub (Settings, Integrations, Every key) or in Grok. Customer email addresses and phone numbers read as [email] and [phone]. Nothing is published, sent or switched on until a person does it in the hub.
+
 ## Data
 
 - Claude sends the connector's tool calls (for example "list my sites" or a SQL query over your numbers) to `mcp.awesomate.ai`, signed in as you. Awesomate answers with your account's data and keeps an audit record of each action. Awesomate never receives your conversation.

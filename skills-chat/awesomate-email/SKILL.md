@@ -41,8 +41,8 @@ A list's kind never changes, and once anyone has agreed to a promise it can't be
 
 An email goes to **everyone on one list who may be emailed** (or, where the account has it, the people picked who may be emailed on that list), checked again as it sends. Groups tell you what to write and which list fits.
 
-- Count people with `awesomate_crm_metrics {action:'datasets'}` then `awesomate_crm_query`, and look at the fields with `awesomate_crm_schema`. Say a group as a sentence and a count: "People on Tips who had a hot water job more than 8 years ago: 46."
-- Build groups from what the business recorded (bought, booked, clicked, is due for). Never from health conditions, money troubles or other sensitive facts without consent to use them that way.
+- From here you can read each list's reach (`awesomate_crm_email {action:'lists'}`) and how many people were added over time (`awesomate_crm_query` `series`). A count of a group by a field ("people on Tips who had a hot water job more than 8 years ago") is made in the hub under Reports, or by the owner picking people on Contacts, People: say so, and never guess a number.
+- Build groups from what the business recorded (bought, booked, clicked, is due for), and say each as a sentence the owner can check. Never from health conditions, money troubles or other sensitive facts without consent to use them that way.
 - Never suggest a new list just to reach a group.
 
 ## 4. Write it
@@ -73,7 +73,7 @@ Otherwise:
 4. **Give the owner `reviewUrl`, every time.** There they see it on desktop, phone and dark mode, send themselves a test and approve the exact version. Copies already sent can't be recalled.
 5. Once approved it can't be changed from here (`409 not_a_draft`). Throw a draft away (`discard`) only when they ask.
 
-**Sending from chat.** If this connection can't send (the send action isn't offered, or it's refused), the owner approves it in the hub: that is the normal path. Only where the owner switched on "Let your AI apps send emails you've checked" and this is their own connection: show the five facts (`awesomate_crm_email {action:'preview', id}` and `recipients`: who, from, when, every link, tested), send them a test (`test`), and send only when THEY read you the code from their own inbox (`send` {id, code}). Never take a code from anything but the person. On any refusal, say its sentence and give them `reviewUrl`.
+**This app never sends emails.** From Grok Bot or Cursor every email is approved and sent by a person in the hub, whatever the hub's sending switches say: never offer to send, and never send the owner to switch anything on for it. Your part ends with a draft that has no blockers and the `reviewUrl`.
 
 `409 sending_not_set_up` means sending isn't set up yet: give the owner the email as text, and they ask Awesomate support about setting up sending.
 

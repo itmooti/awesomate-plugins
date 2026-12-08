@@ -54,15 +54,16 @@ To use it:
    - "Answer this customer question from our Knowledge, with sources."
    - "Draft a blog post about our spring offer and add a task for me to check it."
 
-Nothing needs configuring in the plugin. What the connection may read and change is set by the hub, your plan and your access. You can disconnect at any time in the hub (Settings, Integrations, Every key) or in Grok. Customer email addresses and phone numbers read as [email] and [phone]. Nothing is published, sent or switched on until a person does it in the hub.
+Nothing needs configuring in the plugin. What the connection may read and change is set by the hub, your plan and your access. You can disconnect at any time in the hub (Settings, Integrations, Every key) or in Grok. Customer email addresses and phone numbers read as [email] and [phone]. From Grok, emails and help desk replies are never sent: a person sends them from the hub. Anything that publishes or switches on is approved by a person in the hub; the one approval made in chat is a business document, by the account owner after their clear yes.
 
 ## Data
 
-- Claude sends the connector's tool calls (for example "list my sites" or a SQL query over your numbers) to `mcp.awesomate.ai`, signed in as you. Awesomate answers with your account's data and keeps an audit record of each action. Awesomate never receives your conversation.
+- Your AI app (Claude, or Grok Bot or Grok Build) sends the connector's tool calls (for example "list my sites" or a SQL query over your numbers) to `mcp.awesomate.ai`, signed in as you. Awesomate answers with your account's data and keeps an audit record of each action. Awesomate never receives your conversation.
+- Grok Bot's connection is kept at cursor.com. It sees the business's customers (names and messages from the help desk and bookings) only if the account owner ticks Grok Bot or Cursor separately in the hub; then those also go to cursor.com.
 - The numbers are totals only: no table holds a person's name or contact details, and fields marked Sensitive are left out.
-- What the connection may read and change is limited by your plan and, for a team member, by their own access. Claude never sends, approves or deletes on its own: emails, FAQ answers, agents and automations are approved by a person in the hub.
-- You can disconnect at any time in the hub (Settings, Integrations, Every key) or in Claude.
-- This plugin itself runs no code and stores nothing. It holds a connector address and a skill written in Markdown.
+- What the connection may read and change is limited by your plan and, for a team member, by their own access. The AI app never sends, approves or deletes on its own: emails, FAQ answers, agents and automations are approved by a person in the hub.
+- You can disconnect at any time in the hub (Settings, Integrations, Every key) or in the AI app.
+- This plugin itself runs no code and stores nothing. It holds a connector address and skills written in Markdown.
 
 Privacy policy: https://awesomate.ai/privacy-policy/ . Terms: https://awesomate.ai/terms/ .
 

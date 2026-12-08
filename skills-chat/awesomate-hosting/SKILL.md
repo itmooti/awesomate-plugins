@@ -59,8 +59,8 @@ Find the domain yourself with `awesomate_list_sites`; ask only when there's more
 
 1. Read the business (section 2). Check `awesomate_wp_post` (`list`, `search`) for a post already on the topic.
 2. Write the whole draft: title, content, excerpt, slug. `awesomate_wp_post_change` `create` saves it as a draft; `update` {postId} changes a draft.
-3. Give the owner the link and what to check. Publishing is theirs, in wp-admin or the hub. Give them an SEO title (60 characters or fewer) and a meta description (155 or fewer) to paste.
-4. **No scripts or embeds in page content**: they are stripped when saved. An Awesomate form goes in as its shortcode, `[awesomate_form key="fk_..."]`.
+3. Give the owner the link and what to check. Publishing is theirs: asking to publish from here saves a draft and puts a Publish card in Tasks for the owner to tap. Say it is waiting there, never that it is live. Give them an SEO title (60 characters or fewer) and a meta description (155 or fewer) to paste.
+4. **No scripts, embeds, shortcodes or Awesomate forms in the words.** From chat a post holding any of them is refused, not saved. Leave a clear note where a form or embed belongs; the owner adds it in WordPress.
 
 ## 5. "My site is down" or "my site is slow"
 

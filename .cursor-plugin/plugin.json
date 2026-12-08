@@ -1,0 +1,13 @@
+{
+  "name": "awesomate",
+  "description": "Your business's websites, automations, Knowledge and numbers in Grok. Ask in plain words, and get drafts you approve in the Awesomate hub.",
+  "version": "0.2.0",
+  "author": { "name": "Awesomate", "email": "hello@awesomate.ai" },
+  "homepage": "https://awesomate.ai",
+  "repository": "https://github.com/itmooti/awesomate-plugins",
+  "license": "MIT",
+  "keywords": ["small business", "website", "wordpress", "hosting", "n8n", "automations", "knowledge base", "seo", "ai visibility", "email marketing", "kpis", "australia"],
+  "logo": "assets/logo.png",
+  "skills": "./skills-chat/",
+  "mcpServers": "./mcp.json"
+}

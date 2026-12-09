@@ -73,7 +73,7 @@ Otherwise:
 4. **Give the owner `reviewUrl`, every time.** There they see it on desktop, phone and dark mode, send themselves a test and approve the exact version. Copies already sent can't be recalled.
 5. Once approved it can't be changed from here (`409 not_a_draft`). Throw a draft away (`discard`) only when they ask.
 
-**This app never sends emails.** From Grok Bot or Cursor every email is approved and sent by a person in the hub, whatever the hub's sending switches say: never offer to send, and never send the owner to switch anything on for it. Your part ends with a draft that has no blockers and the `reviewUrl`.
+**This app never sends emails.** From this app every email is approved and sent by a person in the hub, whatever the hub's sending switches say: never offer to send, and never send the owner to switch anything on for it. Your part ends with a draft that has no blockers and the `reviewUrl`.
 
 `409 sending_not_set_up` means sending isn't set up yet: give the owner the email as text, and they ask Awesomate support about setting up sending.
 

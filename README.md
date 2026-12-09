@@ -56,6 +56,16 @@ To use it:
 
 Nothing needs configuring in the plugin. What the connection may read and change is set by the hub, your plan and your access. You can disconnect at any time in the hub (Settings, Integrations, Every key) or in Grok. Customer email addresses and phone numbers read as [email] and [phone]. From Grok, emails and help desk replies are never sent: a person sends them from the hub. Anything that publishes or switches on is approved by a person in the hub; the one approval made in chat is a business document, by the account owner after their clear yes.
 
+## Use it in ChatGPT
+
+The ChatGPT plugin is built from the same chat skills and connector, in OpenAI's own package layout:
+
+- **Manifest** (`openai/plugin.json`): the listing (name, descriptions, category, links, example prompts, logo) and the countries it is offered in.
+- **The Awesomate connector** (`openai/mcp.json`): `https://mcp.awesomate.ai/mcp`, signed in through the Awesomate hub. ChatGPT registers itself with the hub; no key is stored in the plugin.
+- **Chat skills**: `skills-chat/`, packed as `skills/`.
+
+Build the ZIP to upload with `scripts/build-openai-zip.sh`; it prints the path (`dist/awesomate-chatgpt-<version>.zip`). Bump `version` in `openai/plugin.json` before every upload, because OpenAI refuses a version it has already seen.
+
 ## Data
 
 - Your AI app (Claude, or Grok Bot or Grok Build) sends the connector's tool calls (for example "list my sites" or a SQL query over your numbers) to `mcp.awesomate.ai`, signed in as you. Awesomate answers with your account's data and keeps an audit record of each action. Awesomate never receives your conversation.

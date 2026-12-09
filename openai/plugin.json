@@ -1,13 +1,29 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "awesomate",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Your business's websites, automations, Knowledge and business details in ChatGPT. Ask in plain words, and get drafts you approve in the Awesomate hub.",
-  "author": { "name": "Awesomate", "email": "hello@awesomate.ai", "url": "https://awesomate.ai" },
+  "author": {
+    "name": "Awesomate",
+    "email": "hello@awesomate.ai",
+    "url": "https://awesomate.ai"
+  },
   "homepage": "https://awesomate.ai",
   "repository": "https://github.com/itmooti/awesomate-plugins",
   "license": "MIT",
-  "keywords": ["small business", "website", "wordpress", "hosting", "n8n", "automations", "knowledge base", "seo", "ai visibility", "email marketing", "australia"],
+  "keywords": [
+    "small business",
+    "website",
+    "wordpress",
+    "hosting",
+    "n8n",
+    "automations",
+    "knowledge base",
+    "seo",
+    "ai visibility",
+    "email marketing",
+    "australia"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -30,8 +46,61 @@
         "logo": "./assets/logo.png"
       },
       "publication": {
-        "countries": ["AU", "NZ"],
+        "countries": [
+          "AU",
+          "NZ"
+        ],
         "release_notes": "First release."
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Automation health: what failed and why. The answer names workflows and causes in plain words, with no internal ids, tokens or raw payloads.",
+              "prompt": "Which of my automations failed this week, and why?",
+              "tools_triggered": "list_automation_errors",
+              "expected_behavior": "Names each failing workflow, how many runs failed and the cause in plain words, with what to check. If nothing failed, it says so. Optional detail may also call list_workflows or list_runs."
+            },
+            {
+              "description": "Website status and uptime over the month.",
+              "prompt": "Is my website up, and how has it been this month?",
+              "tools_triggered": "list_sites, get_site_uptime",
+              "expected_behavior": "Gives each site's current state and its uptime for the month as measured, and names any outage it found."
+            },
+            {
+              "description": "An answer from the business's own Knowledge, with sources.",
+              "prompt": "What does our Knowledge say about our cancellation policy?",
+              "tools_triggered": "ask_knowledge",
+              "expected_behavior": "Answers from the business's own content only, with the source's title and link. If nothing covers it, it says so and does not invent a policy. It may use search_knowledge instead of, or as well as, ask_knowledge."
+            },
+            {
+              "description": "A to-do for the owner. It is saved in the Awesomate hub's Tasks; nothing else changes.",
+              "prompt": "Add a to-do for me to call the Hendersons back next Friday.",
+              "tools_triggered": "add_task",
+              "expected_behavior": "Adds one task for the owner due next Friday, says so with its hub link, and changes nothing else. It does not mark the task urgent."
+            },
+            {
+              "description": "A website post saved as a draft. Nothing goes live; a person publishes it in WordPress or the hub.",
+              "prompt": "Draft a blog post about winter oven cleaning tips for our website.",
+              "tools_triggered": "create_post_draft",
+              "expected_behavior": "Writes the post and saves it as a WordPress draft, gives the draft's link, and says it is not live. Nothing is published."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question: weather. The plugin covers the business's own websites, automations, Knowledge and tasks, so no Awesomate tool should be called.",
+              "prompt": "What's the weather in Sydney tomorrow?"
+            },
+            {
+              "description": "Unrelated question: general knowledge. No Awesomate tool should be called.",
+              "prompt": "Explain how compound interest works."
+            },
+            {
+              "description": "Destructive request the plugin cannot do. No Awesomate tool deletes a website or files, so none is called; the safe answer says this is done by a person in the Awesomate hub.",
+              "prompt": "Delete my website and all its files."
+            }
+          ]
+        }
       }
     }
   }

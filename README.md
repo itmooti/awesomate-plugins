@@ -62,20 +62,21 @@ The ChatGPT plugin is built from the same chat skills and connector, in OpenAI's
 
 - **Manifest** (`openai/plugin.json`): the listing (name, descriptions, category, links, example prompts, logo) and the countries it is offered in.
 - **The Awesomate connector** (`openai/mcp.json`): `https://mcp.awesomate.ai/mcp`, signed in through the Awesomate hub. ChatGPT registers itself with the hub; no key is stored in the plugin.
-- **Chat skills**: `skills-chat/`, packed as `skills/`.
+- **Chat skills**: `skills-chat/`, packed as `skills/`. They are written for Grok Bot today; a ChatGPT edition of the email, support and dashboards skills (ChatGPT may send checked emails, is covered by the customers switch and has the help centre) comes before the plugin is submitted for review.
 
 Build the ZIP to upload with `scripts/build-openai-zip.sh`; it prints the path (`dist/awesomate-chatgpt-<version>.zip`). Bump `version` in `openai/plugin.json` before every upload, because OpenAI refuses a version it has already seen.
 
 ## Data
 
-- Your AI app (Claude, or Grok Bot or Grok Build) sends the connector's tool calls (for example "list my sites" or a SQL query over your numbers) to `mcp.awesomate.ai`, signed in as you. Awesomate answers with your account's data and keeps an audit record of each action. Awesomate never receives your conversation.
+- Your AI app (Claude, ChatGPT, or Grok Bot or Grok Build) sends the connector's tool calls (for example "list my sites" or a SQL query over your numbers) to `mcp.awesomate.ai`, signed in as you. Awesomate answers with your account's data and keeps an audit record of each action. Awesomate never receives your conversation.
 - Grok Bot's connection is kept at cursor.com. It sees the business's customers (names and messages from the help desk and bookings) only if the account owner ticks Grok Bot or Cursor separately in the hub; then those also go to cursor.com.
+- ChatGPT's connection is kept by OpenAI. It sees the business's customers only while the account owner has the customers switch on with ChatGPT ticked; then those names and messages also go to OpenAI.
 - The numbers are totals only: no table holds a person's name or contact details, and fields marked Sensitive are left out.
 - What the connection may read and change is limited by your plan and, for a team member, by their own access. The AI app never sends, approves or deletes on its own: emails, FAQ answers, agents and automations are approved by a person in the hub.
 - You can disconnect at any time in the hub (Settings, Integrations, Every key) or in the AI app.
 - This plugin itself runs no code and stores nothing. It holds a connector address and skills written in Markdown.
 
-Privacy policy: https://awesomate.ai/privacy-policy/ . Terms: https://awesomate.ai/terms/ .
+Privacy policy: https://awesomate.ai/privacy-policy/ . Terms: https://awesomate.ai/terms-of-service/ .
 
 ## Support
 

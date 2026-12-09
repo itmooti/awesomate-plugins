@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "awesomate",
+  "version": "0.1.0",
+  "description": "Your business's websites, automations, Knowledge and business details in ChatGPT. Ask in plain words, and get drafts you approve in the Awesomate hub.",
+  "author": { "name": "Awesomate", "email": "hello@awesomate.ai", "url": "https://awesomate.ai" },
+  "homepage": "https://awesomate.ai",
+  "repository": "https://github.com/itmooti/awesomate-plugins",
+  "license": "MIT",
+  "keywords": ["small business", "website", "wordpress", "hosting", "n8n", "automations", "knowledge base", "seo", "ai visibility", "email marketing", "australia"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Awesomate",
+        "shortDescription": "Run your business from chat",
+        "longDescription": "Awesomate runs a small business's websites, automations, Knowledge Base and business details in one hub. Connect it to ChatGPT and ask about your business in plain words.\n\nCheck your websites. Uptime, the site check, your Google figures and your AI visibility score.\n\nCheck your automations. What's running, what failed and why, and what's in the template library.\n\nAsk your Knowledge Base. Answers from your own content, with the source for each.\n\nSee what's waiting. Your tasks, notifications and business map.\n\nPrepare work for you to approve. ChatGPT can write a website post as a draft, and draft FAQs, emails and changes to your business details. A person checks each one and makes it live in the Awesomate hub.\n\nWhat it never does on its own: publish, approve, delete, switch on an automation or change your plan. Tick Keep it read only when you connect and it changes nothing at all.\n\nEvery Awesomate plan can connect. The account owner connects, and team members on Support Plus and above connect as themselves and see only what their access allows. Disconnect at any time in the hub under Settings, Integrations.",
+        "category": "Business & Operations",
+        "capabilities": [],
+        "websiteURL": "https://awesomate.ai",
+        "supportURL": "https://awesomate.ai/contact/",
+        "privacyPolicyURL": "https://awesomate.ai/privacy-policy/",
+        "termsOfServiceURL": "https://awesomate.ai/terms-of-service/",
+        "defaultPrompt": [
+          "Which of my automations failed this week, and why?",
+          "Is my website up, and what does the site check say?",
+          "Answer this customer question from my Knowledge, with sources."
+        ],
+        "brandColor": "#0f1128",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "publication": {
+        "countries": ["AU", "NZ"],
+        "release_notes": "First release."
+      }
+    }
+  }
+}

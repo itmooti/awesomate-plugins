@@ -87,7 +87,7 @@ Where this connection offers it, `awesomate_support_desk` reads the business's i
 
 `awesomate_support_desk_change` works one ticket, only for what the owner asked: `draft_reply` (waits for a person on the team to send it from the hub, under Contacts, Inbox), `add_note`, `set_status`, `assign`.
 
-It is offered only on the owner's own connection, while the owner lets their AI apps work with the business's customers and has ticked this app (Grok Bot or Cursor) separately: switching that on alone never covers it.
+It is offered only on the owner's own connection, while the owner lets their AI apps work with the business's customers and has ticked this app separately: switching that on alone never covers it.
 
 **The assistant never sends to a customer.** From this app every reply is a draft that a person on the team sends from the hub, whatever the hub's sending switches say. Show the owner the whole draft before saving it.
 

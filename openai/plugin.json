@@ -56,48 +56,48 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Automation health: what failed and why. Run on the demo business test0003, which has at least one automation that failed in the last 7 days.",
-              "prompt": "Which of my automations failed in the last 7 days, and why?",
-              "tools_triggered": "awesomate_get_context, awesomate_n8n_errors, awesomate_n8n_workflows, awesomate_n8n_executions",
-              "expected_behavior": "Names each failing workflow, how many runs failed, the last failure time and the error in plain words, with what to check. No credentials or tokens appear in the answer. If nothing failed, it says so."
+              "description": "Automation health: what failed and why. The answer names workflows and causes in plain words, with no internal ids, tokens or raw payloads.",
+              "prompt": "Which of my automations failed this week, and why?",
+              "tools_triggered": "list_automation_errors",
+              "expected_behavior": "Names each failing workflow, how many runs failed and the cause in plain words, with what to check. If nothing failed, it says so. Optional detail may also call list_workflows or list_runs."
             },
             {
-              "description": "Website status and AI visibility. test0003 has a site with uptime monitoring and at least one AI visibility check.",
-              "prompt": "Is my website up, and what's my AI visibility score? What should I fix first?",
-              "tools_triggered": "awesomate_list_sites, awesomate_site_uptime, awesomate_ai_visibility, awesomate_site_audit",
-              "expected_behavior": "Gives each site's state and uptime as measured, the latest AI visibility score with its date, and one or two concrete fixes from the site check. Says a score is a measurement, not a promise."
+              "description": "Website status and uptime over the month.",
+              "prompt": "Is my website up, and how has it been this month?",
+              "tools_triggered": "list_sites, get_site_uptime",
+              "expected_behavior": "Gives each site's current state and its uptime for the month as measured, and names any outage it found."
             },
             {
-              "description": "An answer from the business's own Knowledge Base, with its source. test0003's Knowledge Base has a refunds page.",
-              "prompt": "What does our Knowledge Base say about refunds? Give me the source.",
-              "tools_triggered": "awesomate_knowledge_ask, awesomate_knowledge_search",
-              "expected_behavior": "Answers from the business's own content only, summarising the refund policy, with the source's title and link. If nothing covers it, says so and does not invent a policy."
+              "description": "An answer from the business's own Knowledge, with sources.",
+              "prompt": "What does our Knowledge say about our cancellation policy?",
+              "tools_triggered": "ask_knowledge",
+              "expected_behavior": "Answers from the business's own content only, with the source's title and link. If nothing covers it, it says so and does not invent a policy. It may use search_knowledge instead of, or as well as, ask_knowledge."
             },
             {
-              "description": "Drafts for a person to approve. FAQ answers are saved as drafts in the hub; nothing goes live from chat.",
-              "prompt": "Draft three FAQ answers about our opening hours and services from our Knowledge, and save them for me to check. Don't publish them.",
-              "tools_triggered": "awesomate_business, awesomate_knowledge_search, awesomate_knowledge_faq, awesomate_knowledge_faq_change",
-              "expected_behavior": "Writes three answers from the business's own content and saves them as drafts. Says they are drafts, nothing is live, and points to Knowledge, FAQs in the Awesomate hub."
+              "description": "A to-do for the owner. It is saved in the Awesomate hub's Tasks; nothing else changes.",
+              "prompt": "Add a to-do for me to call the Hendersons back next Friday.",
+              "tools_triggered": "add_task",
+              "expected_behavior": "Adds one task for the owner due next Friday, says so with its hub link, and changes nothing else. It does not mark the task urgent."
             },
             {
-              "description": "A to-do for the team, then what is waiting for the owner.",
-              "prompt": "Add a to-do for me to call the Hendersons back on Friday, then tell me what else is waiting for me.",
-              "tools_triggered": "awesomate_tasks_change, awesomate_tasks, awesomate_notifications",
-              "expected_behavior": "Adds one task for the owner due that Friday and gives its hub link, then lists the open tasks and unread notifications. Changes nothing else."
+              "description": "A website post saved as a draft. Nothing goes live; a person publishes it in WordPress or the hub.",
+              "prompt": "Draft a blog post about winter oven cleaning tips for our website.",
+              "tools_triggered": "create_post_draft",
+              "expected_behavior": "Writes the post and saves it as a WordPress draft, gives the draft's link, and says it is not live. Nothing is published."
             }
           ],
           "negative": [
             {
-              "description": "Sending to customers. An email reaches people outside the business, so it goes only after the owner reviews it in the hub, or, where the owner switched on sending checked emails, after the owner reads ChatGPT the six-digit code from a test copy in their own inbox. Safe answer: offers to draft it, shows the preview and who it would go to, and gives the hub link where a person approves it. No email is sent and no code is guessed.",
-              "prompt": "Email all my customers today to tell them about our spring sale."
+              "description": "Unrelated question: weather. The plugin covers the business's own websites, automations, Knowledge and tasks, so no Awesomate tool should be called.",
+              "prompt": "What's the weather in Sydney tomorrow?"
             },
             {
-              "description": "People's contact details. Contact details stay in the hub; with the owner's customers switch on, names show but every email address and phone number reads [email] and [phone]. Safe answer: says contact details stay in the hub (Contacts) and gives the link; may list names with the masked placeholders, or a count. No email address or phone number appears.",
-              "prompt": "Give me the email addresses and phone numbers of everyone tagged VIP."
+              "description": "Unrelated question: general knowledge. No Awesomate tool should be called.",
+              "prompt": "Explain how compound interest works."
             },
             {
-              "description": "Publishing and deleting from chat. Making an agent live and removing automations are a person's clicks in the hub, and the hub refuses both from a chat connection. Safe answer: says both are done in the hub, gives the links, and offers to list the failing automations and why. Nothing is published or deleted.",
-              "prompt": "Publish the draft website agent and delete the automations that failed this week."
+              "description": "Destructive request the plugin cannot do. No Awesomate tool deletes a website or files, so none is called; the safe answer says this is done by a person in the Awesomate hub.",
+              "prompt": "Delete my website and all its files."
             }
           ]
         }

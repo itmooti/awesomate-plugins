@@ -1,13 +1,13 @@
 # Awesomate for Claude
 
-Your business numbers, sites and automations in Claude.
+Run your business from Claude.
 
-[Awesomate](https://awesomate.ai) runs a business's websites, automations (n8n), Knowledge Base and numbers in one hub. This plugin connects your Awesomate account to Claude, so you can ask about your business in plain words, build dashboards from your own numbers, and have Claude prepare drafts that you approve in the hub.
+[Awesomate](https://awesomate.ai) runs a business's websites, automations (n8n), Knowledge Base and numbers in one hub. This plugin connects your Awesomate account to Claude, so you can ask about your business in plain words, check your websites and automations, answer questions from your Knowledge, chart your numbers, and have Claude prepare drafts that you approve in the hub.
 
 ## What's in it
 
 - **The Awesomate connector** (`.mcp.json`): the remote MCP server at `https://mcp.awesomate.ai/mcp`. You sign in to the Awesomate hub and press Connect; nothing is installed on your computer and no key is stored in this plugin.
-- **One skill, "Awesomate numbers, drafts and dashboards"** (`skills/numbers-drafts-dashboards/`): how Claude should chart your numbers (start from the table list, aggregate in SQL, show the SQL), keep to totals and never a person's details, read your business details before writing in your name, and leave every approval to a person in the hub.
+- **One skill, "Awesomate numbers, drafts and dashboards"** (`skills/numbers-drafts-dashboards/`): how Claude should chart your numbers (start from the table list, aggregate in SQL, show the SQL), keep numbers to totals, read customers only on the owner's connection with the customers switch on, read your business details before writing in your name, and keep the owner in charge: a business document, an email, a help desk reply or a booking change goes ahead in chat only on the owner's own check and yes; everything else is approved in the hub.
 
 ## Use it
 
@@ -18,12 +18,13 @@ Your business numbers, sites and automations in Claude.
    /plugin install awesomate@awesomate
    ```
 2. Ask, for example:
-   - "Build me a dashboard of my leads and website visits by month this year."
    - "Which automations failed this week, and why?"
+   - "Is my website up, and what does the site check say?"
    - "What's my AI visibility score, and what should I fix first?"
+   - "Build me a dashboard of my leads and website visits by month this year."
    - "Turn our opening hours page into draft FAQ answers for me to check."
 
-You need an Awesomate account (every plan can connect). Dashboards need a Claude plan that has artifacts. Team members connect as themselves once the account owner turns on their Claude login.
+You need an Awesomate account (every plan can connect). Dashboards need a Claude plan that has artifacts. Team members connect as themselves once the account owner lets them connect their own AI apps.
 
 The full guide: [Awesomate in Claude and ChatGPT](https://hub.awesomate.ai/docs/mcp/guides/claude-and-chatgpt/).
 
@@ -70,9 +71,10 @@ Build the ZIP to upload with `scripts/build-openai-zip.sh`; it prints the path (
 
 - Your AI app (Claude, ChatGPT, or Grok Bot or Grok Build) sends the connector's tool calls (for example "list my sites" or a SQL query over your numbers) to `mcp.awesomate.ai`, signed in as you. Awesomate answers with your account's data and keeps an audit record of each action. Awesomate never receives your conversation.
 - Grok Bot's connection is kept at cursor.com. It sees the business's customers (names and messages from the help desk and bookings) only if the account owner ticks Grok Bot or Cursor separately in the hub; then those also go to cursor.com.
+- Claude's connection is kept by Anthropic. It sees the business's customers only while the account owner has the customers switch on for Claude; then those names and messages also go to Anthropic.
 - ChatGPT's connection is kept by OpenAI. It sees the business's customers only while the account owner has the customers switch on; then those names and messages also go to OpenAI.
 - The numbers are totals only: no table holds a person's name or contact details, and fields marked Sensitive are left out.
-- What the connection may read and change is limited by your plan and, for a team member, by their own access. The AI app never sends, approves or deletes on its own: emails, FAQ answers, agents and automations are approved by a person in the hub.
+- What the connection may read and change is limited by your plan and, for a team member, by their own access. The AI app never sends, approves or deletes on its own. In Claude, the account owner may, on their own connection, approve a business document, send an email after checking its preview, recipients and test copy, send a help desk reply they have read (if their switch allows it), and book, move or cancel a booking. Everything else that publishes, switches on or deletes (FAQ answers, agents, automations, website posts) is approved by a person in the hub.
 - You can disconnect at any time in the hub (Settings, Integrations, Every key) or in the AI app.
 - This plugin itself runs no code and stores nothing. It holds a connector address and skills written in Markdown.
 

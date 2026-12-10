@@ -1,12 +1,15 @@
 {
   "name": "awesomate",
-  "owner": { "name": "Awesomate", "url": "https://awesomate.ai" },
+  "owner": {
+    "name": "Awesomate",
+    "url": "https://awesomate.ai"
+  },
   "description": "Awesomate's plugins for Claude: the Awesomate connector and its chat skills.",
   "plugins": [
     {
       "name": "awesomate",
       "source": "./",
-      "description": "Your business numbers, sites and automations in Claude."
+      "description": "Your websites, automations, Knowledge and numbers in Claude."
     }
   ]
 }

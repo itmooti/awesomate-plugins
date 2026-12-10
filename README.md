@@ -7,7 +7,7 @@ Run your business from Claude.
 ## What's in it
 
 - **The Awesomate connector** (`.mcp.json`): the remote MCP server at `https://mcp.awesomate.ai/mcp`. You sign in to the Awesomate hub and press Connect; nothing is installed on your computer and no key is stored in this plugin.
-- **One skill, "Awesomate numbers, drafts and dashboards"** (`skills/numbers-drafts-dashboards/`): how Claude should chart your numbers (start from the table list, aggregate in SQL, show the SQL), keep to totals and never a person's details, read your business details before writing in your name, and leave approvals to a person in the hub (an email goes only after the owner has checked its preview, recipients and test copy).
+- **One skill, "Awesomate numbers, drafts and dashboards"** (`skills/numbers-drafts-dashboards/`): how Claude should chart your numbers (start from the table list, aggregate in SQL, show the SQL), keep numbers to totals, read customers only on the owner's connection with the customers switch on, read your business details before writing in your name, and keep the owner in charge: a business document, an email, a help desk reply or a booking change goes ahead in chat only on the owner's own check and yes; everything else is approved in the hub.
 
 ## Use it
 
@@ -74,7 +74,7 @@ Build the ZIP to upload with `scripts/build-openai-zip.sh`; it prints the path (
 - Claude's connection is kept by Anthropic. It sees the business's customers only while the account owner has the customers switch on for Claude; then those names and messages also go to Anthropic.
 - ChatGPT's connection is kept by OpenAI. It sees the business's customers only while the account owner has the customers switch on; then those names and messages also go to OpenAI.
 - The numbers are totals only: no table holds a person's name or contact details, and fields marked Sensitive are left out.
-- What the connection may read and change is limited by your plan and, for a team member, by their own access. The AI app never sends, approves or deletes on its own: emails, FAQ answers, agents and automations are approved by a person in the hub.
+- What the connection may read and change is limited by your plan and, for a team member, by their own access. The AI app never sends, approves or deletes on its own. In Claude and ChatGPT (not Grok Bot), the account owner may, on their own connection, approve a business document, send an email after checking its preview, recipients and test copy, send a help desk reply they have read (if their switch allows it), and book, move or cancel a booking. Everything else that publishes, switches on or deletes (FAQ answers, agents, automations, website posts) is approved by a person in the hub.
 - You can disconnect at any time in the hub (Settings, Integrations, Every key) or in the AI app.
 - This plugin itself runs no code and stores nothing. It holds a connector address and skills written in Markdown.
 
